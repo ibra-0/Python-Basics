@@ -24,14 +24,14 @@ def insert_from_csv():
         reader = csv.reader(f)
         next(reader)  
         for row in reader:
-            cur.execute("INSERT INTO PhoneBook (first_name, phone) VALUES (%s, %s)", (row[0], row[1]))
+            cur.execute("INSERT INTO PhoneBook (name, phone) VALUES (%s, %s)", (row[0], row[1]))
     conn.commit()
     print("CSV данные добавлены!")
 
 def insert_from_console():
     name = input("Имя: ")
     phone = input("Телефон: ")
-    cur.execute("INSERT INTO PhoneBook (first_name, phone) VALUES (%s, %s)", (name, phone))
+    cur.execute("INSERT INTO PhoneBook (name, phone) VALUES (%s, %s)", (name, phone))
     conn.commit()
     print("Пользователь добавлен!")
 
@@ -44,14 +44,14 @@ def update_user():
 
 def search_user():
     keyword = input("Введите имя или телефон для поиска: ")
-    cur.execute("SELECT * FROM PhoneBook WHERE first_name ILIKE %s OR phone ILIKE %s", (f"%{keyword}%", f"%{keyword}%"))
+    cur.execute("SELECT * FROM PhoneBook WHERE name ILIKE %s OR phone ILIKE %s", (f"%{keyword}%", f"%{keyword}%"))
     results = cur.fetchall()
     for row in results:
         print(row)
 
 def delete_user():
     target = input("Введите имя или телефон для удаления: ")
-    cur.execute("DELETE FROM PhoneBook WHERE first_name = %s OR phone = %s", (target, target))
+    cur.execute("DELETE FROM PhoneBook WHERE name = %s OR phone = %s", (target, target))
     conn.commit()
     print("Пользователь удалён!")
 
